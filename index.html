@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Game</title>
+
+  <!-- Link to our external stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Fixed score display in the top-right corner -->
+  <div id="score-display">
+    SCORE <span id="score-value">0</span>
+  </div>
+
+  <!-- Centered wrapper that holds everything -->
+  <div id="game-wrapper">
+
+    <!-- Scanline overlay for the retro CRT effect (purely decorative) -->
+    <div id="scanlines"></div>
+
+    <!-- Corner decorations -->
+    <span class="corner top-left"></span>
+    <span class="corner top-right"></span>
+    <span class="corner bottom-left"></span>
+    <span class="corner bottom-right"></span>
+
+    <!-- The canvas where the snake and food are drawn by JavaScript -->
+    <canvas id="game-canvas" width="400" height="400"></canvas>
+
+    <!-- Overlay shown before the game starts and after game over -->
+    <div id="overlay">
+      <h1 id="overlay-title">SNAKE</h1>
+      <p id="overlay-subtitle">USE ARROW KEYS TO MOVE</p>
+      <!-- Play button; clicking it starts (or restarts) the game -->
+      <button id="play-btn">PLAY</button>
+    </div>
+
+  </div>
+
+  <!-- Link to our external JavaScript file (placed at end so the DOM is ready) -->
+  <script src="script.js"></script>
+</body>
+</html>

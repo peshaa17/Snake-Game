@@ -1,0 +1,193 @@
+/* ============================================================
+   SNAKE GAME — style.css
+   Aesthetic: Retro terminal / phosphor green on dark CRT
+   ============================================================ */
+
+/* ---------- CSS Custom Properties (design tokens) ---------- */
+:root {
+  --bg:          #0a0f0a;          /* deep dark background           */
+  --panel:       #0d150d;          /* slightly lighter panel          */
+  --green:       #39ff14;          /* neon phosphor green             */
+  --green-dim:   #1a7a08;          /* dimmer green for accents        */
+  --green-glow:  rgba(57,255,20,.35);
+  --red:         #ff3b3b;          /* food / danger color             */
+  --red-glow:    rgba(255,59,59,.4);
+  --font-mono:   'Courier New', Courier, monospace;
+  --canvas-size: 400px;
+  --border:      2px solid var(--green-dim);
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  /* Subtle noise texture via repeating gradient */
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255,255,255,.015) 2px,
+    rgba(255,255,255,.015) 4px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  color: var(--green);
+  overflow: hidden;
+}
+
+/* ---------- Score Display (fixed, top-right) ---------- */
+#score-display {
+  position: fixed;
+  top: 20px;
+  right: 28px;
+  font-size: .75rem;
+  letter-spacing: .2em;
+  color: var(--green-dim);
+  text-shadow: 0 0 8px var(--green-glow);
+  z-index: 100;
+  user-select: none;
+}
+
+#score-display #score-value {
+  color: var(--green);
+  font-size: 1.1rem;
+  margin-left: 6px;
+}
+
+/* ---------- Game Wrapper (the CRT "screen") ---------- */
+#game-wrapper {
+  position: relative;
+  width: var(--canvas-size);
+  height: var(--canvas-size);
+  border: var(--border);
+  box-shadow:
+    0 0 0 1px #0a0f0a,
+    0 0 18px var(--green-glow),
+    inset 0 0 30px rgba(0,0,0,.6);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* CRT scanline overlay */
+#scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 3px,
+    rgba(0,0,0,.18) 3px,
+    rgba(0,0,0,.18) 4px
+  );
+  z-index: 10;
+}
+
+/* Corner bracket decorations */
+.corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--green);
+  border-style: solid;
+  z-index: 20;
+}
+.corner.top-left    { top: 6px;    left: 6px;    border-width: 2px 0 0 2px; }
+.corner.top-right   { top: 6px;    right: 6px;   border-width: 2px 2px 0 0; }
+.corner.bottom-left { bottom: 6px; left: 6px;    border-width: 0 0 2px 2px; }
+.corner.bottom-right{ bottom: 6px; right: 6px;   border-width: 0 2px 2px 0; }
+
+/* ---------- Canvas ---------- */
+#game-canvas {
+  display: block;
+  width: var(--canvas-size);
+  height: var(--canvas-size);
+  background-color: var(--panel);
+}
+
+/* ---------- Overlay (start / game-over screen) ---------- */
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(10, 15, 10, .88);
+  z-index: 30;
+  /* Fade transition when shown/hidden */
+  transition: opacity .3s ease;
+}
+
+/* Hidden state (added by JS when game starts) */
+#overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#overlay-title {
+  font-size: 3.2rem;
+  letter-spacing: .35em;
+  text-shadow:
+    0 0 10px var(--green-glow),
+    0 0 30px var(--green-glow);
+  animation: flicker 4s infinite;
+}
+
+#overlay-subtitle {
+  font-size: .65rem;
+  letter-spacing: .25em;
+  color: var(--green-dim);
+}
+
+/* ---------- Play Button ---------- */
+#play-btn {
+  margin-top: 10px;
+  padding: 10px 36px;
+  font-family: var(--font-mono);
+  font-size: .85rem;
+  letter-spacing: .25em;
+  color: var(--bg);
+  background: var(--green);
+  border: none;
+  cursor: pointer;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  transition: background .15s, box-shadow .15s, transform .1s;
+}
+
+#play-btn:hover {
+  background: #7fff5f;
+  box-shadow: 0 0 18px var(--green-glow);
+  transform: scaleX(1.04);
+}
+
+#play-btn:active {
+  transform: scaleX(.97);
+}
+
+/* ---------- Game-Over Message (injected by JS) ---------- */
+#game-over-msg {
+  font-size: .7rem;
+  letter-spacing: .2em;
+  color: var(--red);
+  text-shadow: 0 0 8px var(--red-glow);
+}
+
+/* ---------- Keyframe Animations ---------- */
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55%                           { opacity: .6; }
+}
